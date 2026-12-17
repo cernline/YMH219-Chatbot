@@ -58,6 +58,7 @@ namespace Chatbot
             btnGonder.TabIndex = 1;
             btnGonder.Text = "Gönder";
             btnGonder.UseVisualStyleBackColor = true;
+            btnGonder.Click += btnGonder_Click;
             //
             // lblDurum
             //
@@ -83,6 +84,7 @@ namespace Chatbot
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Sohbet Botu";
+            FormClosed += Form1_FormClosed;
             ResumeLayout(false);
             PerformLayout();
         }
