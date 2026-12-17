@@ -33,7 +33,10 @@ namespace Chatbot
 
             using HttpResponseMessage yanit = await istemci.PostAsync("api/chat", icerik);
             yanit.EnsureSuccessStatusCode();
-            return await yanit.Content.ReadAsStringAsync();
+            string json = await yanit.Content.ReadAsStringAsync();
+
+            ChatCevabi? cevap = JsonSerializer.Deserialize<ChatCevabi>(json);
+            return cevap?.Mesaj?.Icerik?.Trim() ?? "";
         }
 
         public void Dispose()
