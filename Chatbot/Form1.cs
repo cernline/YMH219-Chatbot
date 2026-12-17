@@ -17,8 +17,22 @@ namespace Chatbot
             MesajEkle("Siz", metin, Color.RoyalBlue);
             txtMesaj.Clear();
 
+            // Cevap beklenirken ikinci mesaj gönderilmesin diye kontroller kapatılıyor.
+            ArayuzuKilitle(true);
+            lblDurum.Text = "Durum: Bot yazıyor...";
+
             string cevap = await servis.GonderAsync(metin);
             MesajEkle("Bot", cevap, Color.SeaGreen);
+
+            lblDurum.Text = "Durum: Hazır";
+            ArayuzuKilitle(false);
+            txtMesaj.Focus();
+        }
+
+        private void ArayuzuKilitle(bool kilitli)
+        {
+            btnGonder.Enabled = !kilitli;
+            txtMesaj.Enabled = !kilitli;
         }
 
         private void MesajEkle(string gonderen, string metin, Color renk)
