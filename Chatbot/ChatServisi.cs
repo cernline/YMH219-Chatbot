@@ -10,6 +10,7 @@ namespace Chatbot
         public const string Model = "gemma3:4b";
 
         private readonly HttpClient istemci;
+        private readonly List<Mesaj> gecmis = new List<Mesaj>();
 
         public ChatServisi()
         {
@@ -19,10 +20,13 @@ namespace Chatbot
             istemci.Timeout = TimeSpan.FromMinutes(2);
         }
 
+        // Model önceki mesajları kendisi hatırlamıyor, bu yüzden her istekte bütün geçmiş gönderiliyor.
         public async Task<string> GonderAsync(string metin)
         {
-            List<Mesaj> mesajlar = new List<Mesaj> { new Mesaj("user", metin) };
-            return await IstekGonderAsync(mesajlar);
+            gecmis.Add(new Mesaj("user", metin));
+            string cevap = await IstekGonderAsync(gecmis);
+            gecmis.Add(new Mesaj("assistant", cevap));
+            return cevap;
         }
 
         private async Task<string> IstekGonderAsync(List<Mesaj> mesajlar)
