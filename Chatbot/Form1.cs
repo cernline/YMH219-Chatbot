@@ -21,12 +21,28 @@ namespace Chatbot
             ArayuzuKilitle(true);
             lblDurum.Text = "Durum: Bot yazıyor...";
 
-            string cevap = await servis.GonderAsync(metin);
-            MesajEkle("Bot", cevap, Color.SeaGreen);
+            try
+            {
+                string cevap = await servis.GonderAsync(metin);
+                MesajEkle("Bot", cevap, Color.SeaGreen);
+                lblDurum.Text = "Durum: Hazır";
+            }
+            catch (ChatHatasi ex)
+            {
+                // Form cevap beklerken kapatıldıysa gösterilecek bir pencere yok.
+                if (IsDisposed)
+                    return;
 
-            lblDurum.Text = "Durum: Hazır";
-            ArayuzuKilitle(false);
-            txtMesaj.Focus();
+                lblDurum.Text = "Durum: Cevap alınamadı";
+                MessageBox.Show(this, ex.Message, "Bağlantı Hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                // Kullanıcı mesajını yeniden yazmak zorunda kalmasın.
+                txtMesaj.Text = metin;
+            }
+            finally
+            {
+                ArayuzuKilitle(false);
+                txtMesaj.Focus();
+            }
         }
 
         private void ArayuzuKilitle(bool kilitli)
