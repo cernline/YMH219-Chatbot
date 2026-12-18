@@ -41,6 +41,11 @@ namespace Chatbot
             }
         }
 
+        public void GecmisiTemizle()
+        {
+            gecmis.Clear();
+        }
+
         private async Task<string> IstekGonderAsync(List<Mesaj> mesajlar)
         {
             ChatIstegi istek = new ChatIstegi { Model = Model, Mesajlar = mesajlar, Stream = false };

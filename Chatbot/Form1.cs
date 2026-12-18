@@ -56,6 +56,7 @@ namespace Chatbot
         {
             btnGonder.Enabled = !kilitli;
             txtMesaj.Enabled = !kilitli;
+            btnTemizle.Enabled = !kilitli;
         }
 
         private void MesajEkle(string gonderen, string metin, Color renk)
@@ -66,6 +67,14 @@ namespace Chatbot
             rtbSohbet.SelectionColor = rtbSohbet.ForeColor;
             rtbSohbet.AppendText(metin + Environment.NewLine + Environment.NewLine);
             rtbSohbet.ScrollToCaret();
+        }
+
+        private void btnTemizle_Click(object sender, EventArgs e)
+        {
+            servis.GecmisiTemizle();
+            rtbSohbet.Clear();
+            lblDurum.Text = "Durum: Sohbet temizlendi";
+            txtMesaj.Focus();
         }
 
         private void Form1_FormClosed(object sender, FormClosedEventArgs e)

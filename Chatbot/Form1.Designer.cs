@@ -18,6 +18,7 @@ namespace Chatbot
         private void InitializeComponent()
         {
             lblModel = new Label();
+            btnTemizle = new Button();
             rtbSohbet = new RichTextBox();
             txtMesaj = new TextBox();
             btnGonder = new Button();
@@ -32,6 +33,16 @@ namespace Chatbot
             lblModel.Size = new Size(55, 20);
             lblModel.TabIndex = 4;
             lblModel.Text = "Model:";
+            //
+            // btnTemizle
+            //
+            btnTemizle.Location = new Point(498, 10);
+            btnTemizle.Name = "btnTemizle";
+            btnTemizle.Size = new Size(150, 34);
+            btnTemizle.TabIndex = 3;
+            btnTemizle.Text = "Sohbeti Temizle";
+            btnTemizle.UseVisualStyleBackColor = true;
+            btnTemizle.Click += btnTemizle_Click;
             //
             // rtbSohbet
             //
@@ -79,6 +90,7 @@ namespace Chatbot
             Controls.Add(btnGonder);
             Controls.Add(txtMesaj);
             Controls.Add(rtbSohbet);
+            Controls.Add(btnTemizle);
             Controls.Add(lblModel);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -93,6 +105,7 @@ namespace Chatbot
         #endregion
 
         private Label lblModel;
+        private Button btnTemizle;
         private RichTextBox rtbSohbet;
         private TextBox txtMesaj;
         private Button btnGonder;
