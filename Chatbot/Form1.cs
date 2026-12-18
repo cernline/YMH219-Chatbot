@@ -14,6 +14,13 @@ namespace Chatbot
         {
             string metin = txtMesaj.Text.Trim();
 
+            if (metin.Length == 0)
+            {
+                lblDurum.Text = "Durum: Önce bir mesaj yazın";
+                txtMesaj.Focus();
+                return;
+            }
+
             MesajEkle("Siz", metin, Color.RoyalBlue);
             txtMesaj.Clear();
 
